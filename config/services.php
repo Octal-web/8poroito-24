@@ -24,6 +24,11 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'oraculo' => [
+        'token' => env('ORACULO_API_TOKEN'),
+        'url' => env('ORACULO_API_URL'),
+    ],
+
     'resend' => [
         'key' => env('RESEND_KEY'),
     ],

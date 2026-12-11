@@ -65,6 +65,7 @@ class ContatoController extends Controller
         $contato = Contato::query()
             ->where([
                 'excluido' => NULL,
+                'id' => $id
             ])
             ->first();
 

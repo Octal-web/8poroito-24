@@ -2,13 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+
 use Inertia\Inertia;
 use App\Http\Requests\PostContactRequest;
 
 use App\Models\Contato;
 
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Http\Client\ConnectionException;
 
 class ContatoController extends Controller
 {
@@ -40,6 +42,60 @@ class ContatoController extends Controller
 
             $response = $contato->save();
 
+            $userAgent = request()->userAgent() ?? '';
+            $dispositivo = null;
+
+            foreach (['iPhone', 'iPad', 'Android', 'BlackBerry', 'Windows Phone'] as $agent) {
+                if (stripos($userAgent, $agent) !== false) {
+                    $dispositivo = 'Mobile';
+                } else {
+                    $dispositivo = 'Computador';
+                }
+            };
+
+            $payload = [
+                'nome' => $contato->nome,
+                'email' => $contato->email,
+                'telefone' => $contato->telefone,
+                'cliente' => '8poroito',
+                'projeto' => 'leads8',
+
+                'origem' => $request->origem ? rtrim($request->origem, '/') : null,
+                'campanha' => $request->campanha,
+                'grupo' => $request->grupo,
+                'termo' => $request->termo,
+                'anuncio' => $request->anuncio,
+
+                'empresa' => $contato->empresa,
+                'entrada' => $request->entrada,
+                'user_agent' => $dispositivo,
+                'newsletter' => $request->newsletter
+            ];
+
+            try {
+                $response = Http::withToken(config('services.oraculo.token'))
+                    ->acceptJson()
+                    ->asJson()
+                    ->timeout(15)
+                    ->post(
+                        rtrim(config('services.oraculo.url'), '/') . '/leads',
+                        $payload
+                    );
+            } catch (ConnectionException $exception) {
+                return redirect()->back()->with('message', [
+                    'type' => 'error',
+                    'title' => 'Oops...',
+                    'msg' => 'Não foi possível enviar seu contato, tente novamente mais tarde!',
+                ]);
+            }
+
+            if (!$response->successful()) {
+                return redirect()->back()->with('message', [
+                    'type' => 'error',
+                    'title' => 'Oops...',
+                    'msg' => 'Não foi possível enviar seu contato, tente novamente mais tarde!',
+                ]);
+            }
 
             if ($response) {
                 $data['nome'] = $request->nome;
