@@ -14,6 +14,7 @@ export const ContactForm = ({ gradientPosition, ...props }) => {
         politica: false,
         newsletter: false,
 
+        posicao_formulario: "Contato",
         origem: "",
         campanha: "",
         grupo: "",
