@@ -29,6 +29,14 @@ class PostContactRequest extends FormRequest
             'cargo'  => 'required',
             'mensagem' => 'required',
             'politica' => 'required|accepted',
+
+            'origem' => 'nullable|string|max:255',
+            'campanha' => 'nullable|string|max:255',
+            'grupo' => 'nullable|string|max:255',
+            'anuncio' => 'nullable|string|max:255',
+            'termo' => 'nullable|string|max:255',
+            'entrada' => 'nullable|date_format:Y-m-d H:i:s',
+            'posicao_formulario' => 'nullable|string|max:255',
         ];
     }
 
@@ -50,6 +58,20 @@ class PostContactRequest extends FormRequest
             'mensagem.required'  => 'Por favor, informe a sua mensagem.',
             'politica.required' => 'Para continuar, você deve concordar com a LGPD.',
             'politica.accepted' => 'Para continuar, você deve concordar com a LGPD.',
+
+            'origem.string' => 'Origem inválida.',
+            'origem.max' => 'Origem deve ter no máximo 255 caracteres.',
+            'campanha.string' => 'Campanha inválida.',
+            'campanha.max' => 'Campanha deve ter no máximo 255 caracteres.',
+            'grupo.string' => 'Grupo inválido.',
+            'grupo.max' => 'Grupo deve ter no máximo 255 caracteres.',
+            'anuncio.string' => 'Anúncio inválido.',
+            'anuncio.max' => 'Anúncio deve ter no máximo 255 caracteres.',
+            'termo.string' => 'Termo inválido.',
+            'termo.max' => 'Termo deve ter no máximo 255 caracteres.',
+            'entrada.date_format' => 'A data de entrada é inválida.',
+            'posicao_formulario.string' => 'A posição do formulário é inválida.',
+            'posicao_formulario.max' => 'A posição do formulário deve ter no máximo 255 caracteres.',
         ];
     }
 }
